@@ -1,0 +1,10 @@
+Layout Data:
+
+Selain pada Page, kita juga bisa menambahkan Load Data pada Layout
+Kita bisa membuat load function pada file +layout.ts/js
+Load function dari layout data akan di jalankan terlebih dahulu oleh sveltekit
+Jika terdapat Layout Data dan Page Data, maka pada page, kita juga bisa mengakses data dari layout data
+Namun perlu diperhatikan, jika attribute pada object sama, bisa jadi Layout data akan tertimpa oleh attribute pada Page Data
+
+Tugas:
+Tambahkan data di layout profile, agar semua halaman profile memiliki data nim user

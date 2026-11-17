@@ -1,0 +1,13 @@
+Route Parameter:
+
+Saat membuat halaman web, kadang ktia membutuhkan URL yang dinamis, misal /products/123, dimana 123, adalah data dinamis yang sesuai dengan kode product
+Pada kasus seperti ini, kita bisa menggunakan fitur Route Parameter di svelte
+Caranya sangat mudah, kita bisa membuat folder dengan format [nama], misal
+/routes/products/[id], yang artinya id bisa kita dapat nilainya dari props
+Route Parameter bisa lebih dari satu, misal
+/routes/categories/[category]/products/[product], artinya terdapat props category dan product 
+Untuk mendapatkan informasi route parameter, kita bisa menggunakan attribute params di parameter load function
+
+Tugas:
+
+Kita akan coba membuat halaman untuk menampilkan data product berdasarkan id

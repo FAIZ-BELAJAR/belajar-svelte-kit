@@ -1,0 +1,39 @@
+Svelte Kit:
+
+Sebelumnya kita sudah pernah belajar tentang Svelte, yaitu adalah framework untuk membuat component
+Namun pada kenyataan nya, saat membuat aplikasi web, tidak hanya diperlukan Component, masih banyak hal lain yang diperlukan
+Sveltekit adalah framework untuk membuat aplikasi svelte agar production-ready
+
+
+Fitur Svelte Kit:
+Svelte Kit menyelesaikan banyak masalah Ketika kita membuat web, seperti:
+Routing
+Server-side Render
+Data Fetching
+Prerender
+Single Page Application
+Library Packaging 
+Deploying application
+dan lain lain
+
+
+Struktur Project:
+Svelte Kit juga memiliki struktur project standard, sehingga tiap programmer tidak perlu membuat struktur project sendiri sendiri
+https://svelte.dev/docs/kit/project-structure
+
+
+Tipe Project:
+Svelte Kit mendungkung banyak tipe Project, sehingga bisa kita sesuaikan dengan kebutuhan saat kita membuat aplikasi
+https://svelte.dev/docs/kit/project-types
+Seperti SSG, SPA, SSR, MPA, SB, SERVERLESS DLL
+
+
+Web Standard:
+Sveltekit menggunakan Web Standard, sehingga kita yang sudah terbiasa dengan Web Standard di JavaScript tidak perlu lagi belajar hal baru
+Seperti Request, Response, URL, dan Lain lain, menggunakan web standard
+https://svelte.dev/docs/kit/web-standards
+
+
+Membuat Project:
+untuk membuat project di svelte gunakan
+npx sv create nama_folder

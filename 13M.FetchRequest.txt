@@ -1,0 +1,11 @@
+Fetch Request 
+Saat kita membuat load function, mungkin kita akan melakukan fetch pada load function 
+Namun perlu diperhatikan, bahwa saat pertama kali halaman di akses, svelte akan menjalankan mode SSR(Server side render), selanjutnya baru CSR(Client Side Render)
+Fetch biasanya digunakan di CSR untuk melakukan Ajax Reqeust, hal ini bisa bermasalah ketika kita jalankan di SSR, karena Fetch akan berjalan di server, bukan di client(Browser)
+
+Tugas:
+Ubah load function di /products/[id]
+langsung ambil data di load function dan hapus data product di page.svelte
+Tenang saja jika error karna ini memang pasti error
+
+SvelteFetc

@@ -1,0 +1,16 @@
+Page Information:
+
+Kadang, mengambil informasi dari Load Parameter agak sedikit bertele tele,
+apalagi jika hanya ingin mengambil informasi dan menyimpan nya di data
+Untungnya, svelte menyediakan helper untuk mendapatkan informasi page tanpa harus menggunakan load function
+Kita bisa menggunakan page di $app/state
+attributes:
+1 url objek URL yang merepresentasikan halaman saat ini
+2 params objek berisi parameter rute dinamis yang cocok dengan halaman saat ini
+3 route objek berisi properti id yang menunjukkan jalur file rute
+4 status status kode HTTP saat ini untuk halaman
+5 error objek error jika terjadi kesalahan atau null jika tidak ada
+6 data objek yang berisi semua data yang dikembalikan oleh fungsi load untuk halaman saat ini
+7 form objek yang berisi data dari aksi form terakhir atau null jika belum ada
+8 updated objek dengan properti current untuk memeriksa apakah ada versi baru aplikasi yang tersedia
+https://svelte.dev/docs/kit/$app-state#page

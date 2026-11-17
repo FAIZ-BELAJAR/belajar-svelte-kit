@@ -1,0 +1,9 @@
+Svelte Fetch Function :
+
+Untuk mengatasi masalah fetch sebelumnya, Svelte menyediakan fetch function sendiri, bawaan svelte
+Dimana fetch function ini penggunaan nya sama seperti fetch function pada browser
+Untuk menggunakan svelte fetch function, kita bisa menambahkan attribute fetch pada Load Function
+
+Tugas:
+Tambahkan fetch function svelte ini pada load function /products/[id] yang tadi kita buat error
+ganti fetch konvensional disitu dengan fetch dari attribute RequestEvent

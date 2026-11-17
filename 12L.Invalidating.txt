@@ -1,0 +1,18 @@
+Invalidating:
+
+Svelte secara default akan melakukan cache data load function yang sudah dikunjungi 
+Misal, kita mengunjungi halaman /products, lalu mengunjungi /products/1, lalu kembali ke /products dan kembali lagi ke /products/1
+Load Function pada /products dan /products/1, akan di load setiap kita berpindah pindah, halaman, namun jika ternyata /products dan /products/1 menggunakan layout yang sama, maka Load function untuk layout tidak akan dipanggil ulang, hal ini karena svelte menganggap tidak ada terjadinya perubahan sama sekali pada layout 
+Kadang, mungkin kita tak membutuhkan atau menginginkan hal ini dan ingin mengubah nya
+
+Tugas:
+
+Sekarang ktia akan coba tambahkan waktu pada halaman /product dan /products/[id]
+Dan kita akan tambahkan layout yang sama
+
+Jika kita ingin menjalankan kembali load function, maka kita bisa melakukan invalidating 
+Terdapat dua function yang bisa kita gunakan untuk melakukan invalidating 
+invalidate(url) jika kita ingin menjalankan kembali semua load function yang bergantung ke parameter url di halaman yang sedang aktif 
+https://svelte.dev/docs/kit/$app-navigation#invalidate
+refreshAll() jika kita ingin menjalankan kembali semua Load Function yang di halaman yang sedang aktif 
+https://svelte.dev/docs/kit/$app-navigation#refreshAll
