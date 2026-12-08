@@ -1,0 +1,54 @@
+==================================================
+MENGAMBIL DATA LAYOUT DI DALAM PAGE LOAD FUNCTION
+==================================================
+
+Sebelumnya kita sudah tahu bahwa load function bisa mengembalikan data, dan data tersebut dapat diakses di +page.svelte melalui properti data menggunakan $props().
+
+Lalu, bagaimana jika kita ingin mengambil data hasil load function milik Layout di dalam load function milik Page (misalnya di +page.ts atau +page.js)?
+
+Cara Mengambil Data Layout di Page Load
+- Di dalam load function milik Page, kita bisa memanggil fungsi await parent() dari parameter load function.
+- await parent() akan mengembalikan data yang dihasilkan oleh load function pada Layout di atasnya.
+- Data dari parent() ini bisa dipakai untuk mengolah data tambahan di Page load (misalnya membuat sapaan, memfilter data, atau menyusun ringkasan) sebelum dikembalikan ke +page.svelte.
+
+Contoh Kode:
+
+1. Data dari layout (src/routes/profile/+layout.ts):
+import type { LayoutLoad } from './$types';
+
+export const load: LayoutLoad = () => {
+  return {
+    nim: '230101001'
+  };
+};
+
+2. Mengambil data layout di page load (src/routes/profile/user/+page.ts):
+import type { PageLoad } from './$types';
+
+export const load: PageLoad = async ({ parent }) => {
+  const parentData = await parent();
+
+  return {
+    user: {
+      nama: 'Budi Santoso',
+      email: 'budi@example.com',
+      role: 'Member'
+    },
+    ringkasan: `${parentData.nim} - Budi Santoso`
+  };
+};
+
+3. Menampilkan data di halaman (src/routes/profile/user/+page.svelte):
+<script lang="ts">
+  import type { PageProps } from './$types';
+
+  let { data }: PageProps = $props();
+</script>
+
+<h1>Profil User</h1>
+<p>Ringkasan: {data.ringkasan}</p>
+<p>NIM: {data.nim}</p>
+<p>Nama: {data.user.nama}</p>
+
+Catatan:
+- Gunakan await parent() hanya jika memang membutuhkan data dari layout di dalam load function halaman, karena menunggu parent() dapat memengaruhi urutan eksekusi paralel load function.

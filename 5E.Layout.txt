@@ -1,0 +1,36 @@
+==================================================
+LAYOUT DI SVELTEKIT
+==================================================
+
+Saat membuat aplikasi web, sering kali ada beberapa halaman dengan tata letak (layout) yang sama, misalnya navbar atau footer. Membuat ulang komponen tata letak di tiap halaman tidak efektif. SvelteKit menyediakan fitur khusus untuk menangani ini.
+
+1. File +layout.svelte
+Untuk membuat layout, buat file bernama +layout.svelte, Secara default konten halaman di dalamnya akan otomatis dibungkus dalam sebuah snippet bernama children.
+
+2. Properti children
+- children adalah bagian dari data LayoutProps yang diterima oleh layout.
+- Isinya mencakup halaman +page.svelte pada folder tersebut beserta +page.svelte dari sub-folder (rute turunan) di bawahnya.
+
+3. Merender children dengan {@render children()}
+Susun struktur layout terlebih dahulu, lalu panggil {@render children()} di bagian tempat konten halaman ingin ditampilkan.
+
+Contoh kode:
+<script lang="ts">
+  import type { LayoutProps } from './$types';
+
+  let { children }: LayoutProps = $props();
+</script>
+
+<nav>
+  <!-- Navbar atau menu navigasi -->
+</nav>
+
+<main>
+  {@render children()}
+</main>
+
+<footer>
+  <!-- Footer -->
+</footer>
+
+{@render children()} akan merender konten dari +page.svelte di folder yang sama maupun +page.svelte dari sub-folder di bawah lokasi +layout.svelte tersebut berada.

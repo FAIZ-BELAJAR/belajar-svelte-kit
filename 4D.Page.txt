@@ -1,0 +1,21 @@
+==================================================
+PAGE DI SVELTEKIT
+==================================================
+
+Di SvelteKit, kita membuat tampilan halaman di dalam file bernama +page.svelte. Nantinya, +page.svelte akan kita sebut sebagai "halaman".
+
+Cara Kerja +page.svelte
+- Setiap folder di dalam src/routes yang memiliki file +page.svelte akan menjadi sebuah rute halaman yang bisa diakses lewat URL.
+- Contoh:
+  - src/routes/+page.svelte -> URL "/" (halaman utama)
+  - src/routes/about/+page.svelte -> URL "/about"
+  - src/routes/profile/user/+page.svelte -> URL "/profile/user"
+- Jika di folder yang sama atau di folder induknya terdapat +layout.svelte, konten di dalam +page.svelte akan otomatis dirender ke dalam {@render children()} pada layout tersebut.
+
+Contoh Kode (src/routes/about/+page.svelte):
+<script lang="ts">
+  let namaAplikasi = 'Catatan SvelteKit';
+</script>
+
+<h1>Tentang {namaAplikasi}</h1>
+<p>Halaman ini berada di rute /about dan otomatis memakai layout di atasnya.</p>

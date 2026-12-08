@@ -1,0 +1,39 @@
+==================================================
+NESTED LAYOUT DI SVELTEKIT
+==================================================
+
+Layout di SvelteKit bisa dibuat bertingkat (nested). Fitur ini berguna ketika sekumpulan halaman turunan—misalnya /profile/user, /profile/address, dan /profile/wallet—membutuhkan tata letak tambahan yang berbeda dari layout utama.
+
+Cara Kerja Nested Layout
+- Buat file layout khusus di dalam folder rute terkait, misalnya src/routes/profile/+layout.svelte.
+- Layout di /routes/profile/+layout.svelte akan otomatis dirender di dalam {@render children()} milik layout utama (/routes/+layout.svelte).
+- Selanjutnya, konten dari halaman-halaman di bawah /profile (+page.svelte pada /profile/user, /profile/address, /profile/wallet, dan seterusnya) akan dirender di dalam {@render children()} milik /routes/profile/+layout.svelte.
+
+Contoh Alur Struktur:
+src/routes/
+├── +layout.svelte          # Layout utama (misal: navbar global + footer)
+└── profile/
+    ├── +layout.svelte      # Nested layout (misal: sidebar khusus menu profile)
+    ├── user/+page.svelte
+    ├── address/+page.svelte
+    └── wallet/+page.svelte
+
+Contoh Kode:
+<!-- src/routes/profile/+layout.svelte -->
+<script lang="ts">
+  import type { LayoutProps } from './$types';
+
+  let { children }: LayoutProps = $props();
+</script>
+
+<div class="profile-layout">
+  <aside>
+    <!-- Sidebar menu profile -->
+  </aside>
+
+  <section>
+    {@render children()}
+  </section>
+</div>
+
+Dengan begitu, tata letak utama tetap terjaga, sementara bagian halaman profile punya struktur sendiri tanpa mengulang kode di tiap halaman.

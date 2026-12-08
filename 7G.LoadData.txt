@@ -1,0 +1,41 @@
+==================================================
+LOAD DATA DI SVELTEKIT
+==================================================
+
+Sebelum +page.svelte ditampilkan, kadang kita butuh mengambil data terlebih dahulu. Di SvelteKit, hal ini dilakukan dengan membuat load function.
+
+Load function bisa dibuat untuk Page maupun untuk Layout.
+
+1. Load Function untuk Page (+page.ts atau +page.js)
+- Untuk membuat load function khusus halaman, buat file bernama +page.ts atau +page.js di folder rute yang sama dengan +page.svelte.
+- Load function akan mengembalikan object data.
+- Data yang dikembalikan tersebut bisa diterima di dalam +page.svelte melalui properti data menggunakan $props().
+
+2. Tugas: Menampilkan Informasi User di /profile/user
+
+Langkah 1 - Buat load function di src/routes/profile/user/+page.ts:
+import type { PageLoad } from './$types';
+
+export const load: PageLoad = () => {
+  return {
+    user: {
+      nama: 'Budi Santoso',
+      email: 'budi@example.com',
+      role: 'Member'
+    }
+  };
+};
+
+Langkah 2 - Ambil dan tampilkan data di src/routes/profile/user/+page.svelte:
+<script lang="ts">
+  import type { PageProps } from './$types';
+
+  let { data }: PageProps = $props();
+</script>
+
+<h1>Profil User</h1>
+<p>Nama: {data.user.nama}</p>
+<p>Email: {data.user.email}</p>
+<p>Role: {data.user.role}</p>
+
+Dengan cara ini, data sudah siap sebelum halaman ditampilkan sehingga kode tampilan di +page.svelte tetap bersih.

@@ -1,10 +1,37 @@
-Layout Data:
+==================================================
+LAYOUT DATA DI SVELTEKIT
+==================================================
 
-Selain pada Page, kita juga bisa menambahkan Load Data pada Layout
-Kita bisa membuat load function pada file +layout.ts/js
-Load function dari layout data akan di jalankan terlebih dahulu oleh sveltekit
-Jika terdapat Layout Data dan Page Data, maka pada page, kita juga bisa mengakses data dari layout data
-Namun perlu diperhatikan, jika attribute pada object sama, bisa jadi Layout data akan tertimpa oleh attribute pada Page Data
+Selain pada Page, kita juga bisa menambahkan load function pada Layout menggunakan file +layout.ts atau +layout.js.
 
-Tugas:
-Tambahkan data di layout profile, agar semua halaman profile memiliki data nim user
+Cara Kerja Layout Data
+- Load function pada Layout akan dijalankan terlebih dahulu oleh SvelteKit sebelum load function pada Page.
+- Jika ada Layout Data dan Page Data, maka di dalam +page.svelte kita tetap bisa mengakses data yang berasal dari Layout Data melalui properti data.
+- Perlu diperhatikan: jika nama properti/attribute pada object Page Data sama dengan Layout Data, maka nilai dari Layout Data bisa tertimpa oleh Page Data.
+
+Tugas: Menambahkan Data NIM User di Layout Profile
+Tujuan: agar semua halaman di bawah /profile memiliki akses ke data nim user.
+
+Langkah 1 - Buat load function di src/routes/profile/+layout.ts:
+import type { LayoutLoad } from './$types';
+
+export const load: LayoutLoad = () => {
+  return {
+    nim: '230101001'
+  };
+};
+
+Langkah 2 - Akses data nim di halaman profile, misalnya src/routes/profile/user/+page.svelte:
+<script lang="ts">
+  import type { PageProps } from './$types';
+
+  let { data }: PageProps = $props();
+</script>
+
+<h1>Profil User</h1>
+<p>NIM: {data.nim}</p>
+<p>Nama: {data.user.nama}</p>
+<p>Email: {data.user.email}</p>
+<p>Role: {data.user.role}</p>
+
+Karena load function berada di src/routes/profile/+layout.ts, data nim otomatis tersedia untuk halaman-halaman turunan di bawah /profile (seperti /profile/user, /profile/address, dan /profile/wallet).

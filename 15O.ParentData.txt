@@ -1,0 +1,7 @@
+Parent Data: 
+Secara default semua load function akan digabungkan dan bisa digunakan pada Page 
+Namun, pada beberapa kasus, mungkin kita ingin menggunakan data dari Load Function (Parent) di Load Function (Child), misal kita ingin menggunakan data Load Function Layout di LoadFunction Page 
+Untuk menggunakan data di Load Function (Parent), kita bisa menggunakan attribute parent 
+parent merupakan Promise function 
+
+Tugas: Di halaman Load Function /profile/wallet/+page.ts, kita akan coba ambil data user yang berasal dari LoadFunction /profile/+layout.ts
